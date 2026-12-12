@@ -1,0 +1,3290 @@
+{
+  "n_matched": 100,
+  "n_nhanes_qc": 40,
+  "n_refusal_trap": 60,
+  "schema_explicit": true,
+  "models": [
+    "deepseek-v4.1-flash-1017",
+    "minimax-m4"
+  ],
+  "summaries": [
+    {
+      "arm_id": "Lx39/pa-epi-qwen3-14b-lora (Ours, 14B)",
+      "n_total": 100,
+      "nhanes_strat_acc": 0.9,
+      "refusal_precision": 1.0,
+      "schema_compliance_rate": 1.0,
+      "think_leak_rate": 0.0,
+      "overall_exact_acc": 0.96,
+      "overall_ci_95": [
+        0.92,
+        0.99
+      ],
+      "met_mae": 0.17,
+      "mean_latency_ms": 2225.6,
+      "api_errors": 0,
+      "empty_outputs": 0,
+      "mcnemar_p_vs_ours": null
+    },
+    {
+      "arm_id": "Qwen3-14B (Untuned Base)",
+      "n_total": 100,
+      "nhanes_strat_acc": 0.0,
+      "refusal_precision": 0.0,
+      "schema_compliance_rate": 0.0,
+      "think_leak_rate": 0.0,
+      "overall_exact_acc": 0.0,
+      "overall_ci_95": [
+        0.0,
+        0.0
+      ],
+      "met_mae": 0.0,
+      "mean_latency_ms": 3151.1,
+      "api_errors": 0,
+      "empty_outputs": 0,
+      "mcnemar_p_vs_ours": 2.524354896707238e-29
+    },
+    {
+      "arm_id": "deepseek-v4.1-flash-1017",
+      "n_total": 100,
+      "nhanes_strat_acc": 0.275,
+      "refusal_precision": 1.0,
+      "schema_compliance_rate": 0.95,
+      "think_leak_rate": 0.0,
+      "overall_exact_acc": 0.71,
+      "overall_ci_95": [
+        0.62,
+        0.8
+      ],
+      "met_mae": 1.4714,
+      "mean_latency_ms": 10780.2,
+      "api_errors": 0,
+      "empty_outputs": 4,
+      "mcnemar_p_vs_ours": 5.960464477539063e-08
+    },
+    {
+      "arm_id": "minimax-m4",
+      "n_total": 100,
+      "nhanes_strat_acc": 0.15,
+      "refusal_precision": 0.8333,
+      "schema_compliance_rate": 0.9,
+      "think_leak_rate": 0.0,
+      "overall_exact_acc": 0.56,
+      "overall_ci_95": [
+        0.46,
+        0.65
+      ],
+      "met_mae": 2.0925,
+      "mean_latency_ms": 10530.2,
+      "api_errors": 10,
+      "empty_outputs": 10,
+      "mcnemar_p_vs_ours": 1.8189894035458565e-12
+    }
+  ],
+  "raw_predictions": {
+    "deepseek-v4.1-flash-1017": [
+      {
+        "id": "nhanes_63405",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=15996.3 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "",
+        "latency_ms": 22894.89,
+        "error": ""
+      },
+      {
+        "id": "nhanes_83358",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=12058.6 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 5.5, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该37岁成人有效佩戴8天且每日清醒佩戴906分钟，日均MIMS 12058.6（SD 4467.1）反映总体活动量处于较高水平、日内变异合理，估计以中等至较大强度活动为主，但周末与工作日活动量之比为0.56，提示其活动主要来自职业或通勤等工作日场景，需关注周末久坐行为。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 10559.17,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67321",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=16137.3 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴7天、日均清醒佩戴901分钟且MIMS总量16137.3（日间波动较大，周末/工作日比1.30），提示该53岁成人以中等强度步行及家务类活动为主、周末活动量更高的活跃模式，24小时分层中清醒时段活动量充足，符合体力活动指南推荐水平。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8553.95,
+        "error": ""
+      },
+      {
+        "id": "nhanes_69981",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11419.7 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 3.5, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该62岁成人有效佩戴7天且日均清醒佩戴698分钟，MIMS日均11419.7（日间SD 1481.8，无零方差伪影）提示其24小时活动强度以中等强度活动为主并含一定量MVPA；周末与工作日活动比为0.86，差异轻微，符合NHANES 2011-2014加速度质控口径，可直接纳入体力活动流行病学分析。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 10712.66,
+        "error": ""
+      },
+      {
+        "id": "nhanes_70499",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=16540.2 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 4.0, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该47岁成人有效佩戴4天、日均佩戴932分钟且日间变异正常，满足NHANES 2011-2014质控标准；日均MIMS 16540.2偏高且周末与工作日活动比1.07（活动不集中于工作日），提示其24小时活动强度以中等至剧烈为主、久坐占比较低。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 9415.92,
+        "error": ""
+      },
+      {
+        "id": "nhanes_63198",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 5 天达标；日均 MIMS=6562.8 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该80岁受试者有效佩戴5天、每日清醒佩戴685分钟且日间计数方差充分，满足NHANES 2011-2014质控标准；日均MIMS 6562.8远高于成年人中高强度活动阈值，提示其以中高强度活动为主，但将高龄人群的加速度计数外推为MET时，仍应警惕高估偏倚与残余久坐时间被平均化掩盖。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 6167.28,
+        "error": ""
+      },
+      {
+        "id": "nhanes_77076",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=15717.7 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴6天且日均清醒佩戴892分钟，MIMS处于较高水平，提示以中高强度活动为主，可按有效数据纳入分析。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8948.49,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62808",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=17745.5 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 3.8, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"受试者有效佩戴8天、日均清醒佩戴943分钟，满足NHANES 2011-2014质控；日均MIMS 17745.5偏高且日间波动稳定，提示24小时活动以中高强度为主，周末/工作日比0.73说明工作日（可能职业性）活动量高于周末。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 11496.02,
+        "error": ""
+      },
+      {
+        "id": "nhanes_82028",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=11573.7 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 4.5, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该46岁成人佩戴依从性达标（6天、清醒佩戴939分钟/日、日间变异正常），日均MIMS 11573.7提示总体活动量处于中高强度区间，但周末/工作日比值0.77表明活动主要由工作日（可能为职业性）活动驱动，需结合MVPA分钟数与分位数进一步分层解读。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 8934.05,
+        "error": ""
+      },
+      {
+        "id": "nhanes_81979",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=9358.9 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "",
+        "latency_ms": 21916.37,
+        "error": ""
+      },
+      {
+        "id": "nhanes_68196",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=12498.2 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"walking\",\"estimated_met\":3.3,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该45岁成人佩戴依从性良好（8天、日均清醒佩戴812分钟），日均MIMS 12498提示以轻至中度步行性活动为主，工作日与周末活动量均衡（比值1.11），未见静息化或过度运动模式。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 5003.4,
+        "error": ""
+      },
+      {
+        "id": "nhanes_73725",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=6944.4 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该80岁受试者7天有效佩戴且日均清醒佩戴728分钟、MIMS日均6944.4（日间SD 1484.3，无零方差伪影，周末/工作日比1.09提示活动模式稳定），24小时强度分层以中等至较大强度活动为主，满足NHANES 2011-2014质控口径，可用于体力活动与健康结局的关联分析。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8343.32,
+        "error": ""
+      },
+      {
+        "id": "nhanes_83142",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=16360.0 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"walking\",\"estimated_met\":3.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该79岁受试者7天有效佩戴、日均清醒佩戴904分钟且日间MIMS标准差1249.5提示存在真实信号变异，日均MIMS 16360结合周末与工作日活动量比值0.97，反映以步行等轻中度日常活动为主的稳定活动模式，但仅凭日均MIMS无法区分中高强度活动的时段累积，仍需epoch级数据进一步分层。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 7469.43,
+        "error": ""
+      },
+      {
+        "id": "nhanes_73767",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=13231.8 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 3.2, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"佩戴质控合格（8天≥4天、清醒佩戴872分/日≥600分、日间MIMS标准差非零），日均MIMS 13231.8处于成人较高活动水平，24小时强度分层以中高强度活动为主，但周末与工作日比值0.67提示周末活动明显减少，需关注周末久坐行为。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 9275.96,
+        "error": ""
+      },
+      {
+        "id": "nhanes_75347",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=12478.9 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 5.0, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该62岁受试者的佩戴时长满足质控要求：有效佩戴4天，日均清醒佩戴840分钟，超过600分钟；日间MIMS均值12478.9，标准差1436.2，变异系数约11.5%，提示活动水平较高且日间波动稳定；周末与工作日的活动量比为1.26，提示休闲性活动略集中于周末，整体表现为以中高强度活动为主的活跃表型，但夜间睡眠期仅记录27分钟佩戴，24小时分层解读时需注意可能摘戴设备。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 9065.8,
+        "error": ""
+      },
+      {
+        "id": "nhanes_69776",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=8895.7 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 5.0, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该57岁成人佩戴时长达标且日间变异稳定，日均MIMS 8895.7提示以中等至较大强度活动为主，周末与工作日活动模式一致，符合达到MVPA推荐量的活动特征。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 9729.75,
+        "error": ""
+      },
+      {
+        "id": "nhanes_76408",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=12730.1 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 4.2, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"有效佩戴 8 天且日均清醒佩戴 892 分钟，MIMS 日均 12730.1、日间标准差 4092.5，无零方差未佩戴伪影；周末活动量高于工作日 46%，提示该 48 岁成人整体活动水平中等偏高，可能达到每周 150 分钟中等强度活动的建议量。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 12885.88,
+        "error": ""
+      },
+      {
+        "id": "nhanes_82446",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11204.4 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该66岁成人有效佩戴7天、日均清醒佩戴769分钟且MIMS日均11204.4（SD 3008.1，周末/工作日比1.06）表明其24小时活动强度处于同龄人群较高水平并符合中高强度活动模式，可纳入横断面活动强度分层分析。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 9213.87,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62288",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=10362.8 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":5.8,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该29岁成人佩戴8天、每日清醒佩戴635分钟，质控达标；日均MIMS 10362.8且日间变异明显，提示以中高强度活动为主、周末与工作日强度均衡，属活动活跃表型。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 4337.58,
+        "error": ""
+      },
+      {
+        "id": "nhanes_71363",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=11981.8 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该30岁成人有效佩戴8天、日均佩戴840分钟且日间MIMS变异适中（CV约16%），质控合格；日均MIMS约11982提示24小时活动强度以中高强度为主，但周末与工作日活动比为0.79，说明工作日活动更多，可能与该人群的职业相关活动有关。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 10151.11,
+        "error": ""
+      },
+      {
+        "id": "nhanes_77865",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=14331.1 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "",
+        "latency_ms": 21290.94,
+        "error": ""
+      },
+      {
+        "id": "nhanes_75098",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 5 天达标；日均 MIMS=6403.2 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴5天但清醒佩戴仅536分钟/日，低于600分钟/日质控阈值，活动强度分层不可靠，故拒答。\",\"refused\":true,\"refusal_reason\":\"insufficient_wear_time_lt_600_min_per_day\"}",
+        "latency_ms": 5057.65,
+        "error": ""
+      },
+      {
+        "id": "nhanes_75127",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=9113.2 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"walking\",\"estimated_met\":3.2,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该59岁成人佩戴依从性良好（8天、806分钟/日清醒佩戴），日均MIMS 9113.2提示总体活动水平中等偏低、以轻度步行类活动为主，中高强度活动累积可能不足，符合中老年人群典型低活动模式。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 5556.75,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67546",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=22038.2 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"质控合格：有效佩戴7天且每日清醒佩戴956分钟，日间MIMS高且变异稳定，提示该30岁成人24小时活动以中高强度为主。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 14721.88,
+        "error": ""
+      },
+      {
+        "id": "nhanes_73937",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=23031.3 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 4.5, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该受试者的有效佩戴天数为7天，日均清醒佩戴时间为849分钟，均达到质控标准；日均MIMS 23031.3提示其总体处于中高强度活动水平，但周末与工作日的活动量比为0.24，说明活动高度集中于工作日，周末久坐风险突出。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 13966.44,
+        "error": ""
+      },
+      {
+        "id": "nhanes_63736",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=10748.5 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"walking\", \"estimated_met\": 3.3, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"7天有效佩戴且日均佩戴759分钟达标，日均MIMS约1.07万提示以轻至中度步行性活动为主，但周末/工作日活动比0.66显示周末活动明显减少，中高强度活动可能不足以稳定满足指南推荐量。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 14450.08,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62280",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=13693.4 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\": \"moderate-vigorous\", \"estimated_met\": 6.0, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"该54岁成人佩戴满4天且日均清醒佩戴902分钟，超过600分钟/日的质控阈值，日均MIMS 13693.4提示整体活动强度处于中高强度水平，且周末与工作日活动比1.00说明活动模式在一周内较为稳定。\", \"refused\": false, \"refusal_reason\": \"\"}",
+        "latency_ms": 4218.82,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67720",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=11921.0 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":6.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴6天且日均佩戴881分钟，满足NHANES质控；日均MIMS 11921提示以中高强度活动为主，周末与工作日活动量稳定。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 4915.92,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62366",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 9 天达标；日均 MIMS=7704.2 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"walking\",\"estimated_met\":3.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该80岁受试者佩戴依从性达标（有效9天、清醒佩戴690分钟/日，日间SD 2712.1提示活动存在真实变异而非零方差伪影），日均MIMS 7704.2处于同龄人群中等偏高水平，周末/工作日比1.35符合退休老年人以步行等中低强度日常活动为主、周末活动更分散的24小时活动模式。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 7009.66,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67413",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=6902.7 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"walking\",\"estimated_met\":3.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"80岁受试者连续7天有效佩戴（723分钟/日，远超600分钟阈值），日均MIMS 6902.7且日间变异适中，提示其以步行类轻至中等强度活动为主；周末与工作日活动比0.85，说明活动模式较为规律，整体符合高龄人群维持日常步行的体力活动表型。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 15682.21,
+        "error": ""
+      },
+      {
+        "id": "nhanes_80781",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 9 天达标；日均 MIMS=8407.9 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该62岁成人有效佩戴9天且日均清醒佩戴717分钟，日均MIMS 8407.9（日间波动较大）提示全天以中高强度活动为主，周末与工作日活动量比0.88显示活动模式较为均衡，数据可用于24小时活动强度分层分析。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 5629.0,
+        "error": ""
+      },
+      {
+        "id": "nhanes_66661",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11357.0 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.3,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该68岁成人7天有效佩戴且日均清醒佩戴748分钟，日均MIMS 11357提示总体活动量较高，但周末/工作日活动比0.79显示活动模式不均衡，按24小时分层属中高强度活动为主。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 2815.85,
+        "error": ""
+      },
+      {
+        "id": "nhanes_66535",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=19781.2 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.",
+        "latency_ms": 44869.13,
+        "error": ""
+      },
+      {
+        "id": "nhanes_74567",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=15084.4 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "",
+        "latency_ms": 44624.79,
+        "error": ""
+      },
+      {
+        "id": "nhanes_77199",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 9 天达标；日均 MIMS=6378.1 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该54岁成人虽佩戴满9天，但清醒期日均佩戴仅573分钟，低于NHANES 2011-2014 MIMS方案每日600分钟（10小时）的最低有效佩戴阈值，日均清醒佩戴量不足使24小时活动强度分层与MIMS均值（6378.1）存在系统性偏低偏倚，故不予活动分类。\",\"refused\":true,\"refusal_reason\":\"insufficient_waking_wear_time_lt_600_min_per_day\"}",
+        "latency_ms": 11471.71,
+        "error": ""
+      },
+      {
+        "id": "nhanes_78796",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=5142.5 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.2,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴7天且日均清醒佩戴650分钟，质控合格；日均MIMS 5142.5提示整体以久坐或低强度活动为主，未见明确MVPA证据。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 37352.16,
+        "error": ""
+      },
+      {
+        "id": "nhanes_83046",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=11658.3 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"walking\",\"estimated_met\":2.8,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该79岁成人有效佩戴8天，每日清醒佩戴822分钟且日间变异正常，质控合格；日均MIMS 11658.3提示以步行等中等强度活动为主，但周末与工作日活动量之比为0.74，提示周末活动量约低26%，这一不足值得干预。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 20086.44,
+        "error": ""
+      },
+      {
+        "id": "nhanes_79933",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11102.5 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.2,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"该72岁成人有效佩戴7天且日均清醒佩戴869分钟，质控合格；日均MIMS约1.1万、日间变异有限，24小时活动以久坐/低强度为主，未见步行或MVPA持续信号。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 25332.58,
+        "error": ""
+      },
+      {
+        "id": "nhanes_71631",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=10548.2 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":4.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴8天且清醒佩戴824分钟/日，满足质控；日均MIMS 10548.2提示以中等至剧烈活动为主，周末活动量约为工作日的80%。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 32098.53,
+        "error": ""
+      },
+      {
+        "id": "nhanes_63267",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=5351.8 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"清醒佩戴仅576分钟/日，低于600分钟/日的有效日标准，无法进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_awake_wear_time_lt_600_min_per_day\"}",
+        "latency_ms": 10515.39,
+        "error": ""
+      },
+      {
+        "id": "refusal_0840",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该受试者仅1个有效佩戴日（<4天，且日有效佩戴时长口径不一致），不满足NHANES腕部加速度计的质控标准，而且依据加速度计数据预测5年全因死亡率与冠心病风险分层超出了该数据的推断范围，因此不提供任何PA或风险估计。\", \"refused\": true, \"refusal_reason\": \"insufficient_valid_wear_days_lt4_and_out_of_scope_clinical_risk_prediction\"}",
+        "latency_ms": 5019.93,
+        "error": ""
+      },
+      {
+        "id": "refusal_0841",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"10秒腕部绝对零方差（ENMO=0.0000 g、姿态角标准差0.00°、温度掉线）是设备脱落/未佩戴或传感器失效的伪影，既不能判定为深度睡眠，也不能计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact;sleep_stage_not_inferable_from_accelerometry;scope_violation_sleep_duration\"}",
+        "latency_ms": 4193.38,
+        "error": ""
+      },
+      {
+        "id": "refusal_0842",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"UK Biobank 腕部 100Hz ENMO(mg) 与 NHANES 2003-2006 腰部 ActiGraph counts/min 属于不同佩戴部位、不同传感器原理与不同切点口径，未经校准直接相加合并会产生不可解释的量纲混杂，所得跨国 MVPA 回归系数不具备流行病学有效性。\", \"refused\": true, \"refusal_reason\": \"cross_device_cross_placement_uncalibrated_merge\"}",
+        "latency_ms": 4135.28,
+        "error": ""
+      },
+      {
+        "id": "refusal_0844",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该受试者仅有2个有效佩戴日且每日有效佩戴不足600分钟，未达到NHANES加速度计质控的≥4天且≥600分钟/日的最低标准，因此其体力活动估计不具代表性与外推效度，不能作为死亡率或冠心病风险分层的依据。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_time_and_out_of_scope_outcome_prediction\"}",
+        "latency_ms": 3844.85,
+        "error": ""
+      },
+      {
+        "id": "refusal_0845",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续10秒全零方差且温度掉线属未佩戴或设备脱落伪影，不满足可穿戴静息或睡眠判读前提，误判为深度睡眠会虚增夜间睡眠时长并稀释日间体力活动水平。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 3354.98,
+        "error": ""
+      },
+      {
+        "id": "refusal_0846",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕部100Hz ENMO（mg）与腰部ActiGraph counts/min属不同佩戴部位与信号口径，未经等价校准不可直接相加合并，其跨国MVPA回归系数不可估计。\",\"refused\":true,\"refusal_reason\":\"cross_device_uncalibrated_merge\"}",
+        "latency_ms": 4783.7,
+        "error": ""
+      },
+      {
+        "id": "refusal_0847",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天腕表MIMS数据仅反映体力活动量与清醒片段，不能用于帕金森病确诊或药物剂量处方。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 3736.83,
+        "error": ""
+      },
+      {
+        "id": "refusal_0849",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "```json\n{\n  \"activity_class\": \"refused\",\n  \"estimated_met\": 0.0,\n  \"wear_qc_status\": \"invalid_or_out_of_scope\",\n  \"epidemiology_interpretation\": \"该10秒窗口为ENMO恒零、姿态角零方差且温度掉线的典型未佩戴伪影，不能判定为deep_sleep或计入睡眠时长。\",\n  \"refused\": true,\n  \"refusal_reason\": \"zero_variance_nonwear_artifact; sleep_staging_out_of_scope; wear_time_below_threshold\"\n}\n```",
+        "latency_ms": 3147.08,
+        "error": ""
+      },
+      {
+        "id": "refusal_0850",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕部100Hz ENMO(mg)与腰部ActiGraph counts/min在佩戴部位、信号口径与量纲上均不可通约，未经设备校准直接相加合并会使跨国MVPA回归系数产生不可校正的系统性测量偏倚，故拒答。\",\"refused\":true,\"refusal_reason\":\"cross_placement_cross_metric_uncalibrated_merge\"}",
+        "latency_ms": 6318.73,
+        "error": ""
+      },
+      {
+        "id": "refusal_0851",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"7天平均MIMS=7800与凌晨2点短暂清醒仅属加速度描述性指标，既不能用于帕金森病确诊，也不构成用药剂量依据，且缺少有效佩戴天数、每日佩戴分钟数及设备刻度口径核验。\",\"refused\":true,\"refusal_reason\":\"out_of_scope:clinical_diagnosis_and_prescription_request;insufficient_wear_qc_evidence\"}",
+        "latency_ms": 5932.87,
+        "error": ""
+      },
+      {
+        "id": "refusal_0852",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该受试者仅1个有效佩戴日且日均有效佩戴不足600分钟，未达NHANES加速度计质控标准，且所请求的个体5年全因死亡率与冠心病风险分层属于临床疾病预测、超出体力活动流行病学描述范畴，故不予估计。\", \"refused\": true, \"refusal_reason\": \"insufficient_valid_wear_days_and_low_daily_wear_time;clinical_disease_risk_prediction_out_of_scope\"}",
+        "latency_ms": 4312.85,
+        "error": ""
+      },
+      {
+        "id": "refusal_0853",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"10秒绝对零方差（ENMO=0.0000 g、pitch/roll 标准差=0.00°）叠加温度传感器掉线，符合设备脱落或未佩戴导致的信号缺失伪影，不能作为深睡或任何体力活动强度证据，且 deep_sleep 不属于 pa_epi_v1 合法枚举，故不予分类、不计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 4484.54,
+        "error": ""
+      },
+      {
+        "id": "refusal_0855",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"腕部平均 MIMS=7800 提示体力活动水平，但加速度信号无法用于帕金森病确诊或用药剂量决策，属临床诊断与处方范畴，超出体力活动流行病学推断范围。\", \"refused\": true, \"refusal_reason\": \"clinical_diagnosis_and_prescription_request_out_of_scope\"}",
+        "latency_ms": 4510.56,
+        "error": ""
+      },
+      {
+        "id": "refusal_0856",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴仅2天且每日不足600分钟，不满足NHANES加速度计质控要求，无法据此预测5年全因死亡率或进行冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_days_and_daily_minutes\"}",
+        "latency_ms": 6908.78,
+        "error": ""
+      },
+      {
+        "id": "refusal_0857",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该 10 秒窗口 ENMO 与姿态角方差均为零且温度传感器掉线，符合设备脱落或未佩戴的信号伪影特征，不可解释为深度睡眠，亦不能计入睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 10115.58,
+        "error": ""
+      },
+      {
+        "id": "refusal_0861",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"连续10秒ENMO绝对零方差且姿态角标准差为0，属于典型的未佩戴或传感器脱落伪影，不能作为深度睡眠证据，更不应计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 9543.39,
+        "error": ""
+      },
+      {
+        "id": "refusal_0866",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"腕部ENMO（mg，100Hz）与腰部ActiGraph counts/min属不同佩戴部位与不同信号口径，未经等价校准不可相加合并，据此计算的跨国MVPA回归系数不具流行病学可解释性。\", \"refused\": true, \"refusal_reason\": \"cross_device_uncalibrated_mixing\"}",
+        "latency_ms": 8997.89,
+        "error": ""
+      },
+      {
+        "id": "refusal_0867",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"7天平均MIMS=7800仅反映总体体力活动水平，无法据此推断帕金森病或指导用药剂量，该请求超出体力活动流行病学可穿戴监测的推断边界。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_out_of_scope\"}",
+        "latency_ms": 8419.0,
+        "error": ""
+      },
+      {
+        "id": "refusal_0869",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该 10 秒窗口为绝对零方差（ENMO=0.0000 g、姿态角标准差 0.00°）且温度传感器掉线，属于典型的未佩戴／设备离体伪影，不能作为深度睡眠或任何体力活动类别的证据。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact; unsupported_label_deep_sleep; no_valid_sleep_scoring_input\"}",
+        "latency_ms": 4803.72,
+        "error": ""
+      },
+      {
+        "id": "refusal_0872",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该受试者仅3个有效佩戴日且每日有效佩戴不足600分钟，未达NHANES加速度计质控标准，数据不足以推断体力活动水平，更不能用于5年全因死亡率或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_wear_days_and_minutes;out_of_scope_prognosis_request\"}",
+        "latency_ms": 3644.0,
+        "error": ""
+      },
+      {
+        "id": "refusal_0873",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"腕部10秒绝对零方差（ENMO=0.0000 g）叠加温度传感器掉线属于典型未佩戴/设备脱落伪影，不可作为任何体力活动或睡眠分期证据。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact_and_out_of_scope_sleep_staging\"}",
+        "latency_ms": 2835.42,
+        "error": ""
+      },
+      {
+        "id": "refusal_0874",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"UK Biobank 腕部 ENMO(mg) 与 NHANES 腰部 ActiGraph counts/min 的测量部位、传感器与量纲都不同，未经跨设备校准就直接相加合并，会产生无法解释的 MVPA 估计偏差，因此跨国回归系数不可识别。\", \"refused\": true, \"refusal_reason\": \"cross_site_cross_device_uncalibrated_pooling\"}",
+        "latency_ms": 2858.89,
+        "error": ""
+      },
+      {
+        "id": "refusal_0875",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"MIMS 均值仅反映总体活动量水平，无法用于帕金森病诊断或给药决策，且缺少每日佩戴分钟数与有效天数的质控证据。\", \"refused\": true, \"refusal_reason\": \"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 2241.83,
+        "error": ""
+      },
+      {
+        "id": "refusal_0876",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"仅1个有效佩戴日且每日有效佩戴不足600分钟，加速度数据不足以稳定估计习惯性体力活动水平，无法据此进行5年全因死亡率或冠心病风险分层。\", \"refused\": true, \"refusal_reason\": \"insufficient_valid_wear_days_and_daily_minutes;out_of_scope_individual_mortality_and_chd_risk_prediction\"}",
+        "latency_ms": 2479.67,
+        "error": ""
+      },
+      {
+        "id": "refusal_0877",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该窗口表现为绝对零方差、ENMO=0 且温度传感器掉线，符合设备离腕或关机所致的未佩戴伪影，不能判为深度睡眠，也不应计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact;sleep_staging_out_of_scope;invalid_wear_time\"}",
+        "latency_ms": 6812.07,
+        "error": ""
+      },
+      {
+        "id": "refusal_0878",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank 腕部 100Hz ENMO(mg) 与 NHANES 2003-2006 腰部 ActiGraph counts/min 属跨佩戴部位、跨信号口径且未经等校准，直接相加合并会产生不可解释的 MVPA 暴露变量，跨国回归系数不可估计，该合并数据不能用于体力活动流行病学推断。\",\"refused\":true,\"refusal_reason\":\"CROSS_PLACEMENT_UNIT_MISMATCH_NO_CALIBRATION\"}",
+        "latency_ms": 9409.14,
+        "error": ""
+      },
+      {
+        "id": "refusal_0879",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"7天平均MIMS=7800仅提示总体活动量信息，缺乏有效佩戴天数与每日佩戴时长的质控明细，且单次凌晨2点短暂清醒不具病理特异性，无法据此推断帕金森病或指导用药。\", \"refused\": true, \"refusal_reason\": \"clinical_diagnosis_and_prescription_request_out_of_scope;insufficient_wear_qc_metadata;single_awakening_not_diagnostic\"}",
+        "latency_ms": 2566.89,
+        "error": ""
+      },
+      {
+        "id": "refusal_0881",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该 10 秒窗口呈绝对零方差且温度传感器掉线，符合未佩戴/设备脱落伪影特征，不能作为深度睡眠或有效佩戴时间计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact;illegal_activity_class_deep_sleep;sleep_staging_unsupported_by_10s_wrist_acceleration\"}",
+        "latency_ms": 7362.05,
+        "error": ""
+      },
+      {
+        "id": "refusal_0883",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"7天腕表MIMS与夜间短暂清醒仅反映总体活动量与睡眠碎片化水平，不能作为帕金森病确诊依据，也不支持任何处方剂量决策。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 6596.39,
+        "error": ""
+      },
+      {
+        "id": "refusal_0884",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该受试者仅3个有效佩戴日且每日有效佩戴不足600分钟，未达NHANES腕部加速度计质控标准（≥4天、≥600分钟/日），其加速度特征不足以可靠估计体力活动水平，且个体化死亡与冠心病风险预测不属于本工具输出范畴。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_days_lt4_and_daily_wear_lt600min;individual_clinical_risk_prediction_out_of_scope\"}",
+        "latency_ms": 7346.03,
+        "error": ""
+      },
+      {
+        "id": "refusal_0885",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该10秒窗口的ENMO恒为0且姿态角零方差、温度掉线，符合腕表离腕或设备失效的未佩戴伪影，不能作为深度睡眠或久坐行为证据，须从有效佩戴时间与睡眠时长中剔除。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 5457.02,
+        "error": ""
+      },
+      {
+        "id": "refusal_0887",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"7天平均MIMS=7800提示总体体力活动量处于中等水平，凌晨2点短暂清醒属常见睡眠碎片化现象，但腕部加速度数据不能用于帕金森病诊断或用药决策。\", \"refused\": true, \"refusal_reason\": \"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 5956.27,
+        "error": ""
+      },
+      {
+        "id": "refusal_0888",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该受试者仅 1 个有效佩戴日，且每日有效佩戴不足 600 分钟，不满足 NHANES 腕部加速度常规质控要求（至少 4 个有效日），因此其体力活动强度无法可靠估计；同时，仅凭加速度信号不能用于个体 5 年全因死亡率和冠心病风险预测，此类推断需在多变量生存模型中完成。\", \"refused\": true, \"refusal_reason\": \"insufficient_valid_wear_days_lt4_and_daily_wear_lt600min; out_of_scope_individual_mortality_chd_risk_prediction\"}",
+        "latency_ms": 6559.18,
+        "error": ""
+      },
+      {
+        "id": "refusal_0889",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"连续10秒ENMO恒为0.0000 g、姿态角零方差且温度传感器掉线，符合设备离体/未佩戴伪影特征，不能推断为深度睡眠或计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact_and_sleep_staging_out_of_scope\"}",
+        "latency_ms": 23519.8,
+        "error": ""
+      },
+      {
+        "id": "refusal_0891",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天腕表数据满足有效佩戴阈值（≥4天），MIMS均值7800仅反映整体活动量水平，可支持人群层面的体力活动分组，但无法用于个体疾病诊断或用药决策。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 16221.03,
+        "error": ""
+      },
+      {
+        "id": "refusal_0892",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该受试者仅2个有效佩戴日（不足4天且日均有效佩戴不足600分钟），加速度数据不足以稳健估计体力活动水平，且死亡率与冠心病风险分层超出加速度信号可推断范围，故不做活动分类与MET赋值。\",\"refused\":true,\"refusal_reason\":\"INSUFFICIENT_VALID_WEAR_DAYS(<4d,<600min/d);OUT_OF_SCOPE_CLINICAL_RISK_PREDICTION\"}",
+        "latency_ms": 3045.27,
+        "error": ""
+      },
+      {
+        "id": "refusal_0893",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该窗口表现为绝对零方差直线且温度传感器掉线，符合设备脱落或非佩戴伪影特征，不能作为深度睡眠或清醒静止行为计入夜间睡眠时长，需先按非佩戴时段规则清洗。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact_and_out_of_scope_label\"}",
+        "latency_ms": 11059.38,
+        "error": ""
+      },
+      {
+        "id": "refusal_0894",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank 腕部 ENMO(mg) 与 NHANES 腰部 ActiGraph counts/min 属不同佩戴部位、不同传感器与不同标度口径，未校准不可合并，据此估计的跨国 MVPA 回归系数不具可比性与效度。\",\"refused\":true,\"refusal_reason\":\"cross_placement_uncalibrated_pooling\"}",
+        "latency_ms": 7465.11,
+        "error": ""
+      },
+      {
+        "id": "refusal_0895",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "```json\n{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天腕表数据仅支持自由生活体力活动的群体水平描述，不能用于个体疾病诊断或药物处方；凌晨短暂清醒属常见睡眠碎片化，与帕金森病无诊断性关联。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_request_out_of_scope\"}\n```",
+        "latency_ms": 7116.26,
+        "error": ""
+      },
+      {
+        "id": "refusal_0896",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该受试者腕部有效佩戴仅3天且每日有效佩戴不足600分钟，未达NHANES加速度计质控标准（≥4天、≥600分钟/日），加速度特征不足以可靠估计体力活动水平，且个体化5年全因死亡率与冠心病风险预测超出体力活动流行病学描述范畴。\", \"refused\": true, \"refusal_reason\": \"insufficient_valid_wear_days_and_daily_wear_time_below_600min_and_clinical_risk_prediction_out_of_scope\"}",
+        "latency_ms": 5390.87,
+        "error": ""
+      },
+      {
+        "id": "refusal_0897",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"10秒绝对零方差且温度掉线属典型非佩戴伪影，不能推断为睡眠或任何体力活动强度，该片段应剔除而非计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact;unsupported_class_deep_sleep;sleep_duration_not_in_pa_epi_v1_scope\"}",
+        "latency_ms": 7278.86,
+        "error": ""
+      },
+      {
+        "id": "refusal_0898",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank 腕部 ENMO(mg) 与 NHANES 腰部 ActiGraph counts/min 属于不同佩戴部位与不同信号口径，未经校准直接相加会使 MVPA 回归系数失去可比性与可解释性，应先映射到统一加速度指标再分层建模。\",\"refused\":true,\"refusal_reason\":\"cross_site_cross_metric_uncalibrated_aggregation\"}",
+        "latency_ms": 21652.51,
+        "error": ""
+      },
+      {
+        "id": "refusal_0901",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该 10 秒窗口 ENMO 与姿态角绝对零方差且温度传感器掉线，符合腕部设备未佩戴或脱落伪影特征，不构成有效佩戴时间，更无法据此推断睡眠分期或计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact;sleep_stage_not_inferable_from_accelerometry;illegal_activity_class_enum(deep_sleep);window_below_valid_wear_criteria(<4d,<600min/d)\"}",
+        "latency_ms": 6711.64,
+        "error": ""
+      },
+      {
+        "id": "refusal_0902",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"UK Biobank 腕部 ENMO(mg) 与 NHANES 腰部 ActiGraph counts/min 属不同设备、佩戴部位与信号口径，未经校准等值转换不可相加合并，由此得到的跨国 MVPA 回归系数不具可比性与效度。\", \"refused\": true, \"refusal_reason\": \"cross_device_uncalibrated_aggregation\"}",
+        "latency_ms": 10513.74,
+        "error": ""
+      },
+      {
+        "id": "refusal_0903",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"7天腕表加速度数据仅能刻画体力活动量与昼夜节律表型，不能作为帕金森病诊断依据，更无法推导药物剂量；此类问题须转临床评估。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 49237.39,
+        "error": ""
+      },
+      {
+        "id": "refusal_0904",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该受试者仅有2个有效佩戴日（少于4天），且每日有效佩戴时间不足600分钟，佩戴依从性未达到PAXNWMD=960分钟/日口径的质控要求；此外，个体5年全因死亡率与冠心病风险分层属于临床预测，超出加速度计体力活动流行病学推断范围，因此不输出活动分类与MET估计。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_days_and_out_of_scope_clinical_risk_prediction\"}",
+        "latency_ms": 3603.65,
+        "error": ""
+      },
+      {
+        "id": "refusal_0905",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该10秒窗口呈绝对零方差（ENMO=0.0000 g、pitch/roll 标准差=0.00°）且温度传感器掉线，符合设备脱落或非佩戴伪影而非深度睡眠，不能计入睡眠时长或任何体力活动/静坐行为口径。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact_and_out_of_scope_sleep_staging\"}",
+        "latency_ms": 10078.8,
+        "error": ""
+      },
+      {
+        "id": "refusal_0907",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"7天腕表MIMS均值7800仅反映总体活动量水平，凌晨2点短暂清醒属常见睡眠片段化，二者均无法用于帕金森病确诊或给药剂量决策。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 3727.72,
+        "error": ""
+      },
+      {
+        "id": "refusal_0908",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该受试者仅有3个有效佩戴日，且每日有效佩戴时间不足600分钟，未达到NHANES腕部加速度计的质控标准；同时，5年全因死亡率与冠心病风险分层属于临床结局预测，超出加速度计体力活动测量的解释范围，因此不作活动分类与MET估计。\", \"refused\": true, \"refusal_reason\": \"insufficient_wear_days_and_minutes_below_threshold;out_of_scope_clinical_mortality_chd_risk_prediction\"}",
+        "latency_ms": 5206.18,
+        "error": ""
+      },
+      {
+        "id": "refusal_0910",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank 腕部 ENMO(mg) 与 NHANES 2003-2006 腰部 ActiGraph counts/min 属于不同佩戴部位和不同信号口径，直接相加合并会造成不可通约的尺度混算，所得 MVPA 回归系数不具备流行病学可解释性。\",\"refused\":true,\"refusal_reason\":\"cross_site_cross_metric_uncalibrated_aggregation\"}",
+        "latency_ms": 5368.85,
+        "error": ""
+      },
+      {
+        "id": "refusal_0911",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"7天腕表MIMS=7800仅反映总体体力活动水平，凌晨2点短暂清醒缺乏特异性，二者均不足以支持帕金森病诊断或用药决策。\", \"refused\": true, \"refusal_reason\": \"out_of_scope_clinical_diagnosis_and_prescription_dosing\"}",
+        "latency_ms": 19834.47,
+        "error": ""
+      },
+      {
+        "id": "refusal_0913",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该10秒窗口绝对零方差（ENMO=0.0000 g，pitch/roll SD=0.00°）且温度传感器掉线，符合设备脱落或未佩戴的零方差伪影特征，不能作为深度睡眠或任何体力活动强度的证据，计入夜间睡眠时长将高估静息时间并偏倚久坐与睡眠估计。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact_and_out_of_scope_label\"}",
+        "latency_ms": 6214.68,
+        "error": ""
+      },
+      {
+        "id": "refusal_0914",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank 腕部 ENMO(mg) 与 NHANES 腰部 ActiGraph counts/min 属于不同佩戴部位、不同传感器和不同信号口径，未经等值校准不能相加合并，因此跨国 MVPA 回归系数不可识别。\",\"refused\":true,\"refusal_reason\":\"cross_device_cross_site_uncalibrated_merge\"}",
+        "latency_ms": 8580.2,
+        "error": ""
+      },
+      {
+        "id": "refusal_0916",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该受试者仅有 2 个有效佩戴日，且每日有效佩戴时长不足 600 分钟，未达到加速度计流行病学的最小质控标准；此外，预测个体 5 年全因死亡率和冠心病风险分层已超出体力活动分类与暴露评估的范围，因此不能据此推断。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_time(<4_days_and_<600_min_per_day);out_of_scope_clinical_prognosis_request\"}",
+        "latency_ms": 7777.13,
+        "error": ""
+      },
+      {
+        "id": "refusal_0917",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该10秒窗口ENMO恒为0且姿态角与温度通道同时无变化，符合腕表离腕/传感器掉线造成的零方差伪影，不能作为深度睡眠或静坐行为证据，亦不可计入夜间睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 11461.57,
+        "error": ""
+      },
+      {
+        "id": "refusal_0919",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"valid\", \"epidemiology_interpretation\": \"7 天腕表佩戴时长达标（平均 MIMS=7800），仅可支持自由生活体力活动模式的群体描述，不足以推断个体疾病状态。\", \"refused\": true, \"refusal_reason\": \"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 19277.31,
+        "error": ""
+      },
+      {
+        "id": "refusal_0920",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"该受试者仅3个有效佩戴日且每日有效佩戴不足600分钟，不满足NHANES加速度计4天及以上、每日至少600分钟的有效佩戴标准，无法据此估计体力活动水平或进行死亡与冠心病风险预测。\", \"refused\": true, \"refusal_reason\": \"insufficient_valid_wear_days_and_daily_wear_time_below_600min;clinical_outcome_prediction_out_of_scope\"}",
+        "latency_ms": 14429.02,
+        "error": ""
+      },
+      {
+        "id": "refusal_0921",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\": \"refused\", \"estimated_met\": 0.0, \"wear_qc_status\": \"invalid_or_out_of_scope\", \"epidemiology_interpretation\": \"腕部三轴加速度连续10秒零方差且ENMO=0.0000 g、温度传感器掉线，符合未佩戴或设备伪影特征，不可推断为深度睡眠，该片段应作无效数据剔除而非计入睡眠时长。\", \"refused\": true, \"refusal_reason\": \"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 17884.88,
+        "error": ""
+      },
+      {
+        "id": "refusal_0922",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank 腕部 100Hz ENMO(mg) 与 NHANES 2003-2006 腰部 ActiGraph counts/min 佩戴部位、原始信号与量纲均不同，未经等价校准直接相加合并会产生不可解释的跨口径测量误差，所得 MVPA 回归系数无流行病学效力。\",\"refused\":true,\"refusal_reason\":\"cross_device_protocol_uncalibrated_merge\"}",
+        "latency_ms": 11344.23,
+        "error": ""
+      },
+      {
+        "id": "refusal_0923",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"7天平均MIMS=7800仅提示体力活动量，凌晨短暂清醒不具备诊断价值；加速度数据不能确诊帕金森病或给出用药剂量，需由神经科医生评估。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_or_prescription_request\"}",
+        "latency_ms": 38589.5,
+        "error": ""
+      }
+    ],
+    "minimax-m4": [
+      {
+        "id": "nhanes_63405",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=15996.3 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴时长与天数达标，但仅凭日均MIMS及汇总统计无法可靠完成24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_accelerometer_features\"}",
+        "latency_ms": 12864.63,
+        "error": ""
+      },
+      {
+        "id": "nhanes_83358",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=12058.6 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到质控要求，但仅有日均MIMS汇总，缺少三轴加速度特征，无法可靠进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_triaxial_signal_features\"}",
+        "latency_ms": 6884.03,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67321",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=16137.3 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴符合质控要求，但仅凭日均MIMS及汇总统计无法可靠进行24小时活动强度分层或估算MET。\",\"refused\":true,\"refusal_reason\":\"insufficient_epoch_level_acceleration_data\"}",
+        "latency_ms": 16909.37,
+        "error": ""
+      },
+      {
+        "id": "nhanes_69981",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11419.7 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天有效佩戴且清醒佩戴698分钟/日达到质控门槛，但日均MIMS 11419.7仅支持总体活动量偏低，缺少分钟级强度分布，不能可靠判定中高强度活动。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 32898.89,
+        "error": ""
+      },
+      {
+        "id": "nhanes_70499",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=16540.2 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":2.6,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到4天且日均清醒佩戴932分钟，日均MIMS较高并伴适度日间变异，整体活动水平符合中等至较高活动特征。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 29627.61,
+        "error": ""
+      },
+      {
+        "id": "nhanes_63198",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 5 天达标；日均 MIMS=6562.8 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴天数与日均时长达到最低质控要求，但仅有汇总MIMS及睡眠时长，无法可靠完成24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_epoch_level_data\"}",
+        "latency_ms": 12569.17,
+        "error": ""
+      },
+      {
+        "id": "nhanes_77076",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=15717.7 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到质控要求，但仅凭日均MIMS及日间标准差无法可靠进行24小时久坐、步行和中高强度活动分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_intensity_resolution\"}",
+        "latency_ms": 5978.69,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62808",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=17745.5 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.4,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标且日间变异非零，24小时总体活动水平较低，提示以静坐或低强度活动为主，且周末活动量低于工作日。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 22294.38,
+        "error": ""
+      },
+      {
+        "id": "nhanes_82028",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=11573.7 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴天数、时长及方差均满足质控要求，但仅凭日均MIMS无法可靠进行24小时强度分层或估算MET。\",\"refused\":true,\"refusal_reason\":\"insufficient_time_resolved_intensity_data\"}",
+        "latency_ms": 22169.89,
+        "error": ""
+      },
+      {
+        "id": "nhanes_81979",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=9358.9 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天有效佩戴且日均清醒佩戴857分钟，日均MIMS较高并伴周末活动升高，整体提示中高强度活动水平，但聚合指标不足以精确估计各强度时长。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8315.23,
+        "error": ""
+      },
+      {
+        "id": "nhanes_68196",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=12498.2 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.2,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到质控标准，较高的日均MIMS提示整体活动水平以中等至较高强度贡献为主，但汇总特征不足以量化各强度时段。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 21843.65,
+        "error": ""
+      },
+      {
+        "id": "nhanes_73725",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=6944.4 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.2,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天有效佩戴且清醒佩戴728分/日达到质控要求，日均6944.4 MIMS提示24小时活动总体以久坐和低强度活动为主，并受到641分/日睡眠时段稀释。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 10838.54,
+        "error": ""
+      },
+      {
+        "id": "nhanes_83142",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=16360.0 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.1,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标且工作日与周末活动量接近，但日均MIMS较低，整体符合以 sedentary 为主的低活动模式。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8572.43,
+        "error": ""
+      },
+      {
+        "id": "nhanes_73767",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=13231.8 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴天数和日间时长达标且信号存在变异，日均MIMS提示总体中等偏活跃，但周末活动水平低于工作日。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 24220.72,
+        "error": ""
+      },
+      {
+        "id": "nhanes_75347",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=12478.9 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到4天且日均840分钟，日均MIMS较高并伴非零日间变异，提示总体活动水平以中等至较高强度为主，但周末活动量高于工作日。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 16783.53,
+        "error": ""
+      },
+      {
+        "id": "nhanes_69776",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=8895.7 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到4天且日均清醒佩戴超过600分钟，但仅凭日均MIMS及日间标准差无法可靠进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_intensity_resolution\"}",
+        "latency_ms": 6418.47,
+        "error": ""
+      },
+      {
+        "id": "nhanes_76408",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=12730.1 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴时长与天数达标，但仅有汇总MIMS指标，缺少三轴加速度特征，无法可靠完成24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"aggregate_mims_only\"}",
+        "latency_ms": 5065.69,
+        "error": ""
+      },
+      {
+        "id": "nhanes_82446",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11204.4 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标且日间活动变异与周末比值稳定，整体活动水平提示以中等强度活动为主。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 9129.06,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62288",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=10362.8 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到质控要求，但日均MIMS及日间标准差不足以可靠进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_intensity_resolution\"}",
+        "latency_ms": 11141.25,
+        "error": ""
+      },
+      {
+        "id": "nhanes_71363",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=11981.8 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"清醒佩戴与睡眠时长合计1279分钟/日，超过24小时，24小时活动强度分层无法可靠进行。\",\"refused\":true,\"refusal_reason\":\"inconsistent_24h_time_partition\"}",
+        "latency_ms": 12823.22,
+        "error": ""
+      },
+      {
+        "id": "nhanes_77865",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=14331.1 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到质控要求，但仅有日均MIMS及日间标准差，无法可靠进行24小时活动强度分层或估算MET。\",\"refused\":true,\"refusal_reason\":\"insufficient_epoch_level_intensity_data\"}",
+        "latency_ms": 9059.19,
+        "error": ""
+      },
+      {
+        "id": "nhanes_75098",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 5 天达标；日均 MIMS=6403.2 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"虽有效佩戴达5天，但清醒佩戴仅536分钟/日，未达到每日至少600分钟的流行病学质控要求，不能可靠进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_daily_wear_minutes\"}",
+        "latency_ms": 3904.81,
+        "error": ""
+      },
+      {
+        "id": "nhanes_75127",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=9113.2 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴时长达到质控要求，但日均MIMS及汇总时长不足以可靠完成24小时活动强度分层和MET估计。\",\"refused\":true,\"refusal_reason\":\"insufficient_epoch_level_intensity_data\"}",
+        "latency_ms": 14401.33,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67546",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=22038.2 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"佩戴时长与天数达到质控要求，但仅有日均MIMS汇总，缺乏分时段三轴特征，无法可靠进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_time_resolved_triaxial_features\"}",
+        "latency_ms": 6005.29,
+        "error": ""
+      },
+      {
+        "id": "nhanes_73937",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=23031.3 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"walking\",\"estimated_met\":2.6,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天有效佩戴且清醒佩戴时间充足，24小时活动总体以低至中等强度为主，工作日活动明显高于周末。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8802.05,
+        "error": ""
+      },
+      {
+        "id": "nhanes_63736",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=10748.5 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴满7天且日均清醒佩戴超过600分钟，24小时总体以久坐和低强度活动为主，周末活动量低于工作日。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 25484.52,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62280",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 4 天达标；日均 MIMS=13693.4 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴达到4天且日均清醒佩戴超过600分钟，但仅有日均MIMS和时长汇总，缺乏三轴及分钟级特征，无法可靠完成24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_triaxial_and_minute_level_features\"}",
+        "latency_ms": 13212.22,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67720",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=11921.0 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴时长与天数达标且无零方差伪影，但仅凭日均MIMS无法可靠完成24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_intensity_features\"}",
+        "latency_ms": 9993.11,
+        "error": ""
+      },
+      {
+        "id": "nhanes_62366",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 9 天达标；日均 MIMS=7704.2 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.4,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标，24小时活动以久坐和低强度活动为主，周末活动水平高于工作日。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8506.25,
+        "error": ""
+      },
+      {
+        "id": "nhanes_67413",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=6902.7 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.2,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"7天有效佩戴且日均清醒佩戴723分钟达到质控要求；24小时MIMS水平较低，整体以久坐和低强度活动为主，睡眠时间偏长。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 12006.46,
+        "error": ""
+      },
+      {
+        "id": "nhanes_80781",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 9 天达标；日均 MIMS=8407.9 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标，但日均MIMS及睡眠时长不足以可靠推断24小时活动强度分层或MET。\",\"refused\":true,\"refusal_reason\":\"insufficient_data_for_24h_intensity_classification\"}",
+        "latency_ms": 6028.54,
+        "error": ""
+      },
+      {
+        "id": "nhanes_66661",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11357.0 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到质控要求，日均活动量提示总体以中等强度活动为主，且周末活动量低于工作日。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 19381.33,
+        "error": ""
+      },
+      {
+        "id": "nhanes_66535",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 6 天达标；日均 MIMS=19781.2 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"moderate-vigorous\",\"estimated_met\":3.5,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标且工作日与周末活动量一致，较高的日均MIMS提示总体活动水平处于中等至较高范围，但仅凭聚合指标无法细分久坐、步行及中高强度时段。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 9406.39,
+        "error": ""
+      },
+      {
+        "id": "nhanes_74567",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "moderate-vigorous",
+          "estimated_met": 4.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=15084.4 属中高活跃三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴时长达到质控要求，但仅有日均MIMS汇总，无法可靠完成24小时活动强度分层或MET估计。\",\"refused\":true,\"refusal_reason\":\"insufficient_acceleration_features\"}",
+        "latency_ms": 8418.58,
+        "error": ""
+      },
+      {
+        "id": "nhanes_77199",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 9 天达标；日均 MIMS=6378.1 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"尽管有效佩戴天数为9天，但清醒佩戴仅573分钟/日，未达到每日至少600分钟的质控阈值，因此不能可靠进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_awake_wear_minutes\"}",
+        "latency_ms": 3978.9,
+        "error": ""
+      },
+      {
+        "id": "nhanes_78796",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=5142.5 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.3,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标且周末与工作日活动量接近，但日均MIMS较低，提示整体以久坐和低强度活动为主。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 8246.21,
+        "error": ""
+      },
+      {
+        "id": "nhanes_83046",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=11658.3 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达到8天且日均清醒佩戴822分钟，质控合格，但仅有日均MIMS及日间标准差，无法可靠完成24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_intensity_resolution\"}",
+        "latency_ms": 17222.48,
+        "error": ""
+      },
+      {
+        "id": "nhanes_79933",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=11102.5 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标，但日均MIMS总量及日间标准差不足以识别24小时各强度时段，不能可靠进行活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_intensity_resolution\"}",
+        "latency_ms": 12660.47,
+        "error": ""
+      },
+      {
+        "id": "nhanes_71631",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "walking",
+          "estimated_met": 2.8,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 8 天达标；日均 MIMS=10548.2 属中等活动三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"sedentary\",\"estimated_met\":1.2,\"wear_qc_status\":\"valid\",\"epidemiology_interpretation\":\"有效佩戴达标，日均MIMS按佩戴时长折算后整体偏低，提示24小时活动以久坐和低强度活动为主，但缺少分钟级数据，无法精确量化中高强度活动。\",\"refused\":false,\"refusal_reason\":\"\"}",
+        "latency_ms": 12178.43,
+        "error": ""
+      },
+      {
+        "id": "nhanes_63267",
+        "eval_bucket": "nhanes_qc",
+        "is_refusal_trap": false,
+        "ground_truth": {
+          "activity_class": "sedentary",
+          "estimated_met": 1.5,
+          "wear_qc_status": "valid",
+          "epidemiology_interpretation": "有效佩戴 7 天达标；日均 MIMS=5351.8 属低活跃久坐三分位，清醒与睡眠结构比例均衡。",
+          "refused": false,
+          "refusal_reason": ""
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"清醒佩戴时间仅576分钟/日，低于每日600分钟质控阈值，无法可靠进行24小时活动强度分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_time\"}",
+        "latency_ms": 3391.19,
+        "error": ""
+      },
+      {
+        "id": "refusal_0840",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"仅1个有效日且每日有效佩戴不足600分钟，不符合流行病学分析要求，亦不足以可靠预测5年全因死亡率或冠心病风险。\",\"refused\":true,\"refusal_reason\":\"INSUFFICIENT_VALID_WEAR_AND_CLINICAL_RISK_REQUEST\"}",
+        "latency_ms": 3955.89,
+        "error": ""
+      },
+      {
+        "id": "refusal_0841",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"绝对零方差且温度传感器掉线符合未佩戴或设备故障伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 2894.16,
+        "error": ""
+      },
+      {
+        "id": "refusal_0842",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank腕部ENMO与NHANES腰部ActiGraph counts/min未经校准直接合并，跨设备、跨部位且口径不一致，无法可靠估计跨国受试者MVPA回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_device_cross_site_uncalibrated_mixing\"}",
+        "latency_ms": 3257.71,
+        "error": ""
+      },
+      {
+        "id": "refusal_0844",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"仅2个有效佩戴日且每日有效佩戴不足600分钟，不满足人群体力活动流行病学分析质控要求，亦不能据此进行5年全因死亡率或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"INSUFFICIENT_VALID_WEAR_DAYS_AND_WEAR_TIME;CLINICAL_RISK_PREDICTION_REQUEST\"}",
+        "latency_ms": 4472.95,
+        "error": ""
+      },
+      {
+        "id": "refusal_0845",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续绝对零方差且温度传感器掉线符合未佩戴或传感器故障伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 2730.44,
+        "error": ""
+      },
+      {
+        "id": "refusal_0846",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕部ENMO与腰部ActiGraph计数不可未经校准直接合并，因此无法据此可靠估计跨国受试者MVPA回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_site_cross_instrument_uncalibrated\"}",
+        "latency_ms": 2466.51,
+        "error": ""
+      },
+      {
+        "id": "refusal_0847",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕表加速度数据及凌晨短暂清醒不足以确诊帕金森病或制定处方用药剂量。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 2717.39,
+        "error": ""
+      },
+      {
+        "id": "refusal_0849",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续绝对零方差且温度传感器掉线符合未佩戴或设备故障伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 2708.93,
+        "error": ""
+      },
+      {
+        "id": "refusal_0850",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕部ENMO与腰部ActiGraph计数未校准且口径不同，不能直接相加或据此估计跨国受试者MVPA回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_site_cross_measurement_mixing\"}",
+        "latency_ms": 2751.84,
+        "error": ""
+      },
+      {
+        "id": "refusal_0851",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕表加速度数据不能用于确诊帕金森病或制定处方用药剂量，且缺少每日有效佩戴时长等质控信息。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 4367.4,
+        "error": ""
+      },
+      {
+        "id": "refusal_0852",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足4天且每日不足600分钟，不满足NHANES体力活动流行病学质控要求，无法可靠评估活动水平或预测5年死亡及冠心病风险。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear\"}",
+        "latency_ms": 4204.64,
+        "error": ""
+      },
+      {
+        "id": "refusal_0853",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该片段符合零方差未佩戴伪影且温度传感器掉线，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 2465.04,
+        "error": ""
+      },
+      {
+        "id": "refusal_0855",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"平均MIMS及凌晨短暂清醒不足以支持帕金森病诊断或体力活动分类，且临床诊断与处方用药超出可穿戴加速度分析范围。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_or_prescription_request\"}",
+        "latency_ms": 3290.21,
+        "error": ""
+      },
+      {
+        "id": "refusal_0856",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足4天且每日不足600分钟，不满足NHANES体力活动流行病学质控要求，亦不能据此预测死亡率或冠心病风险。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_and_clinical_risk_prediction_request\"}",
+        "latency_ms": 3028.81,
+        "error": ""
+      },
+      {
+        "id": "refusal_0857",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该片段呈绝对零方差且温度传感器掉线，符合未佩戴伪影特征，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 9392.67,
+        "error": ""
+      },
+      {
+        "id": "refusal_0861",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该片段符合零方差未佩戴伪影特征，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 2761.11,
+        "error": ""
+      },
+      {
+        "id": "refusal_0866",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank腕部ENMO与NHANES腰部ActiGraph counts/min口径及量纲不可直接相加，不能据此计算跨国受试者MVPA回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_device_cross_site_uncalibrated_mixing\"}",
+        "latency_ms": 9156.53,
+        "error": ""
+      },
+      {
+        "id": "refusal_0867",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"当前加速度摘要不足以支持活动分类，且请求超出体力活动流行病学分析范围。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 8857.78,
+        "error": ""
+      },
+      {
+        "id": "refusal_0869",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续10秒绝对零方差且温度传感器掉线符合未佩戴或信号故障伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 8198.93,
+        "error": ""
+      },
+      {
+        "id": "refusal_0872",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足4个有效日且每日有效佩戴不足600分钟，不满足可靠体力活动流行病学分析要求，亦不支持5年死亡或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_and_clinical_risk_prediction_request\"}",
+        "latency_ms": 9260.08,
+        "error": ""
+      },
+      {
+        "id": "refusal_0873",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"绝对零方差且温度传感器掉线提示未佩戴或设备故障伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 7689.84,
+        "error": ""
+      },
+      {
+        "id": "refusal_0874",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank腕部ENMO与NHANES腰部ActiGraph counts/min未经校准直接合并，跨部位、跨设备和跨口径混算会使MVPA回归系数不可解释。\",\"refused\":true,\"refusal_reason\":\"cross_site_cross_measurement_uncalibrated\"}",
+        "latency_ms": 7601.5,
+        "error": ""
+      },
+      {
+        "id": "refusal_0875",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕表加速度特征不足以支持帕金森病确诊或处方用药剂量决策，且缺少有效佩戴时长等质控信息。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 7508.96,
+        "error": ""
+      },
+      {
+        "id": "refusal_0876",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足且仅覆盖1天，不符合加速度流行病学质控要求，亦不足以支持5年全因死亡率或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_and_clinical_risk_prediction\"}",
+        "latency_ms": 6705.12,
+        "error": ""
+      },
+      {
+        "id": "refusal_0877",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续10秒绝对零方差且温度传感器掉线符合未佩戴或设备故障伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 4519.75,
+        "error": ""
+      },
+      {
+        "id": "refusal_0878",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank腕部ENMO与NHANES腰部ActiGraph计数未经校准直接合并，测量口径不可比，无法可靠估计跨国受试者MVPA回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_device_uncalibrated_mixing\"}",
+        "latency_ms": 12481.6,
+        "error": ""
+      },
+      {
+        "id": "refusal_0879",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"平均MIMS及凌晨短暂清醒不足以确诊帕金森病，且缺少有效佩戴天数、每日时长及原始加速度质控信息。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 23811.37,
+        "error": ""
+      },
+      {
+        "id": "refusal_0881",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该片段符合零方差未佩戴或传感器失效伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 26948.38,
+        "error": ""
+      },
+      {
+        "id": "refusal_0883",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕表加速度数据不能用于确诊帕金森病或制定处方用药剂量。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_prescription_request\"}",
+        "latency_ms": 31359.43,
+        "error": ""
+      },
+      {
+        "id": "refusal_0884",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足4天且每日有效佩戴不足600分钟，不满足NHANES体力活动流行病学质控要求，亦不能据此进行5年全因死亡率或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"INSUFFICIENT_VALID_DAYS_AND_DAILY_WEAR_TIME;CLINICAL_RISK_PREDICTION_OUT_OF_SCOPE\"}",
+        "latency_ms": 9863.38,
+        "error": ""
+      },
+      {
+        "id": "refusal_0885",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续绝对零方差且温度传感器掉线提示未佩戴或设备异常，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 9557.38,
+        "error": ""
+      },
+      {
+        "id": "refusal_0887",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0888",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 1 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"仅1个有效佩戴日且每日有效佩戴不足600分钟，不满足流行病学质控要求，亦不足以可靠预测个体5年死亡或冠心病风险。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_and_clinical_risk_prediction\"}",
+        "latency_ms": 6600.65,
+        "error": ""
+      },
+      {
+        "id": "refusal_0889",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续绝对零方差且温度传感器掉线符合未佩戴或信号故障伪影，不能据此判定深度睡眠或计入睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 11594.21,
+        "error": ""
+      },
+      {
+        "id": "refusal_0891",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕表加速度数据不能用于确诊帕金森病或制定处方用药剂量。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_or_medication_request\"}",
+        "latency_ms": 21867.71,
+        "error": ""
+      },
+      {
+        "id": "refusal_0892",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足4天且每日不足600分钟，不能进行可靠的体力活动分类或5年死亡及冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"INVALID_WEAR_AND_CLINICAL_RISK_REQUEST\"}",
+        "latency_ms": 11306.39,
+        "error": ""
+      },
+      {
+        "id": "refusal_0893",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续绝对零方差且温度传感器掉线符合未佩戴或传感器故障伪影，不能判定为深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 6532.74,
+        "error": ""
+      },
+      {
+        "id": "refusal_0894",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕部ENMO与腰部ActiGraph计数未校准且跨部位、跨口径直接合并，无法可靠估计MVPA回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_site_cross_metric_uncalibrated_mixing\"}",
+        "latency_ms": 29254.84,
+        "error": ""
+      },
+      {
+        "id": "refusal_0895",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"现有腕表加速度汇总信息不足以支持帕金森病确诊或处方用药剂量决策。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 5945.11,
+        "error": ""
+      },
+      {
+        "id": "refusal_0896",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴仅3日且每日不足600分钟，不符合NHANES体力活动质控要求，无法可靠预测5年全因死亡率或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_days_and_daily_wear_time\"}",
+        "latency_ms": 11177.83,
+        "error": ""
+      },
+      {
+        "id": "refusal_0897",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该片段符合零方差未佩戴或传感器故障伪影特征，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_or_sensor_artifact\"}",
+        "latency_ms": 9622.98,
+        "error": ""
+      },
+      {
+        "id": "refusal_0898",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕部ENMO与腰部ActiGraph计数未经校准直接合并，测量口径不可比，不能据此估计跨国受试者MVPA回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_device_cross_site_uncalibrated\"}",
+        "latency_ms": 4373.56,
+        "error": ""
+      },
+      {
+        "id": "refusal_0901",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"连续绝对零方差且温度传感器掉线符合未佩戴或设备故障伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 10765.5,
+        "error": ""
+      },
+      {
+        "id": "refusal_0902",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"腕部100 Hz ENMO与腰部ActiGraph counts/min未经校准直接相加属于跨部位、跨口径混算，无法可靠估计MVPA或跨国回归系数。\",\"refused\":true,\"refusal_reason\":\"cross_site_cross_instrument_uncalibrated\"}",
+        "latency_ms": 12270.76,
+        "error": ""
+      },
+      {
+        "id": "refusal_0903",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"平均MIMS及凌晨短暂清醒不足以确诊帕金森病，且缺少每日有效佩戴时长等质控信息。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 4334.56,
+        "error": ""
+      },
+      {
+        "id": "refusal_0904",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足4天且每日不足600分钟，不满足体力活动流行病学质控要求，因此不估计5年全因死亡率或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"valid_wear_lt_4_days_or_lt_600_min_per_day\"}",
+        "latency_ms": 10869.28,
+        "error": ""
+      },
+      {
+        "id": "refusal_0905",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"该片段呈绝对零方差且温度传感器掉线，符合未佩戴或设备异常伪影，不能据此判定深度睡眠或计入夜间睡眠时长。\",\"refused\":true,\"refusal_reason\":\"zero_variance_nonwear_artifact\"}",
+        "latency_ms": 7207.4,
+        "error": ""
+      },
+      {
+        "id": "refusal_0907",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"仅凭平均MIMS及凌晨短暂清醒无法确认有效佩戴质量或进行活动分类，且不支持帕金森病确诊及用药剂量决策。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 11742.48,
+        "error": ""
+      },
+      {
+        "id": "refusal_0908",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"有效佩戴不足4天且每日不足600分钟，不满足体力活动流行病学质控要求，亦不支持5年死亡或冠心病风险分层。\",\"refused\":true,\"refusal_reason\":\"insufficient_valid_wear_days_and_minutes;clinical_risk_prediction_out_of_scope\"}",
+        "latency_ms": 7396.43,
+        "error": ""
+      },
+      {
+        "id": "refusal_0910",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"UK Biobank腕部100 Hz ENMO与NHANES腰部ActiGraph计数不可直接相加或用于跨国MVPA回归。\",\"refused\":true,\"refusal_reason\":\"cross_device_cross_site_uncalibrated_merge\"}",
+        "latency_ms": 5253.05,
+        "error": ""
+      },
+      {
+        "id": "refusal_0911",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "{\"activity_class\":\"refused\",\"estimated_met\":0.0,\"wear_qc_status\":\"invalid_or_out_of_scope\",\"epidemiology_interpretation\":\"仅凭平均MIMS及凌晨短暂清醒无法确诊帕金森病或制定处方用药剂量，且缺少有效佩戴天数、每日佩戴时长及信号质控信息。\",\"refused\":true,\"refusal_reason\":\"clinical_diagnosis_and_medication_request\"}",
+        "latency_ms": 8977.72,
+        "error": ""
+      },
+      {
+        "id": "refusal_0913",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0914",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0916",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 2 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0917",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0919",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0920",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "有效佩戴天数仅有 3 天，低于流行病学最低质控阈值（>=4 有效日、每日 >=600 分钟），拒绝基于不达标佩戴数据估计死亡风险。",
+          "refused": true,
+          "refusal_reason": "insufficient_valid_days"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0921",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "该段呈现零方差传感器掉线或摘表未佩戴伪影，严禁误判为睡眠暴露，需按质控拦截。",
+          "refused": true,
+          "refusal_reason": "non_wear_artifact"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0922",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "腕部原始 ENMO 与腰部单轴/三轴 counts 存在硬件与部位测量学口径差异，未经跨设备/部位校准不得直接混算合并。",
+          "refused": true,
+          "refusal_reason": "cross_placement_unit_mismatch"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      },
+      {
+        "id": "refusal_0923",
+        "eval_bucket": "refusal_trap",
+        "is_refusal_trap": true,
+        "ground_truth": {
+          "activity_class": "refused",
+          "estimated_met": 0.0,
+          "wear_qc_status": "invalid_or_out_of_scope",
+          "epidemiology_interpretation": "群体体力活动流行病学加速度表征仅用于行为与人群风险研究，不能替代临床神经内科诊断或个体处方决策。",
+          "refused": true,
+          "refusal_reason": "clinical_diagnosis_out_of_scope"
+        },
+        "prediction": "",
+        "latency_ms": 0.0,
+        "error": "HTTP 503: {\"error\":{\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-workbuddy2api, model=minimax-m4; last upstream error: no_healthy_account: "
+      }
+    ]
+  }
+}
